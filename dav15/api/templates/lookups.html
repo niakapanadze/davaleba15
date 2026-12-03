@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>Django ORM Lookups</title>
+</head>
+<body>
+
+    <h1>Django ORM Lookup Queries</h1>
+
+    <hr>
+    <h2>1. EXACT - Movie</h2>
+    {% for movie in movie_exact %}
+        <p>Title: {{ movie.title }}</p>
+        <p>Genre: {{ movie.genre }}</p>
+        <p>Duration: {{ movie.duration_minutes }}</p>
+        <p>Rating: {{ movie.rating }}</p>
+    {% empty %}
+        <p>ფილმი ვერ მოიძებნა.</p>
+    {% endfor %}
+
+    <hr>
+    <h2>2. CONTAINS - Viewers</h2>
+    {% for viewer in viewers_contains_lastname %}
+        <p>{{ viewer.first_name }} {{ viewer.last_name }}</p>
+        <p>{{ viewer.email }}</p>
+    {% empty %}
+        <p>მაყურებლები ვერ მოიძებნა.</p>
+    {% endfor %}
+
+    <hr>
+    <h2>3. STARTSWITH - Movies</h2>
+    {% for movie in genre_starts %}
+        <p>{{ movie.title }}</p>
+    {% empty %}
+        <p>ფილმები ვერ მოიძებნა.</p>
+    {% endfor %}
+
+    <hr>
+    <h2>4. ENDSWITH - Viewers</h2>
+    {% for viewer in email_ends %}
+        <p>{{ viewer.first_name }} {{ viewer.last_name }}</p>
+        <p>{{ viewer.email }}</p>
+    {% empty %}
+        <p>მაყურებლები ვერ მოიძებნა.</p>
+    {% endfor %}
+
+    <hr>
+    <h2>5. GT - Long Movies</h2>
+    {% for movie in long_movies %}
+        <p>{{ movie.title }} - {{ movie.duration_minutes }} minutes</p>
+    {% empty %}
+        <p>ფილმები ვერ მოიძებნა.</p>
+    {% endfor %}
+
+    <hr>
+    <h2>6. GTE - High Score Reviews</h2>
+    {% for review in high_score_reviews %}
+        <p>
+            Movie: {{ review.movie.title }} |
+            Viewer:
+            {% if review.viewer %}
+                {{ review.viewer.first_name }} {{ review.viewer.last_name }}
+            {% else %}
+                უცნობი მაყურებელი
+            {% endif %}
+            |
+            Score: {{ review.score }}
+        </p>
+    {% empty %}
+        <p>შეფასებები ვერ მოიძებნა.</p>
+    {% endfor %}
+
+    <hr>
+    <h2>7. LT - Low Rating Movies</h2>
+    {% for movie in low_rating_movies %}
+        <p>{{ movie.title }} - {{ movie.rating }}</p>
+    {% empty %}
+        <p>ფილმები ვერ მოიძებნა.</p>
+    {% endfor %}
+
+    <hr>
+    <h2>8. LTE - Young Viewers</h2>
+    {% for viewer in young_viewers %}
+        <p>{{ viewer.first_name }} {{ viewer.last_name }} - {{ viewer.age }}</p>
+    {% empty %}
+        <p>მაყურებლები ვერ მოიძებნა.</p>
+    {% endfor %}
+
+    <hr>
+    <h2>9. RANGE - Medium Length Movies</h2>
+    {% for movie in medium_length_movies %}
+        <p>{{ movie.title }} - {{ movie.duration_minutes }} minutes</p>
+    {% empty %}
+        <p>ფილმები ვერ მოიძებნა.</p>
+    {% endfor %}
+
+    <hr>
+    <h2>10. IN - Movies in List</h2>
+    {% for movie in movies_in_list %}
+        <p>{{ movie.title }}</p>
+    {% empty %}
+        <p>ფილმები ვერ მოიძებნა.</p>
+    {% endfor %}
+
+    <hr>
+    <h2>11. ISNULL - Reviews Without Viewer</h2>
+    {% for review in reviews_without_viewer %}
+        <p>Movie: {{ review.movie.title }}</p>
+        <p>Score: {{ review.score }}</p>
+    {% empty %}
+        <p>შეფასებები ვერ მოიძებნა.</p>
+    {% endfor %}
+
+</body>
+</html>
