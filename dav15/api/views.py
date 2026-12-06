@@ -28,4 +28,4 @@ def lookup_examples(request):
         'reviews_without_viewer': reviews_without_viewer,
     }
 
-    return render(request, 'api/lookups.html', context)
+    return render(request, 'lookups.html', context)

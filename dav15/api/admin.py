@@ -1,3 +1,6 @@
 from django.contrib import admin
+from .models import Movie, Viewer, Review
 
-# Register your models here.
+admin.site.register(Movie)
+admin.site.register(Viewer)
+admin.site.register(Review)
